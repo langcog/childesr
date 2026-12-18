@@ -2,6 +2,8 @@
 
 ## childesr 0.3.0
 
+CRAN release: 2026-09-16
+
 - data are now retrieved from the versioned childes-db dataset on
   Redivis (<https://redivis.com/datapages/datasets/childes_db>) instead
   of a MySQL server; the `get_` function interface and outputs are

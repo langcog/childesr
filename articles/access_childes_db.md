@@ -43,6 +43,18 @@ functions are deprecated and retained only for backwards compatibility.
 data from the database. But if you try to query and get all of the
 tokens, it will take a long time.
 
+## Data license and citation
+
+The data returned by `childesr` come from [CHILDES and
+PhonBank](https://talkbank.org/childes/) and are licensed [CC BY-NC-SA
+4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) under the
+[TalkBank ground rules](https://talkbank.org/0share/rules.html):
+non-commercial use, share-alike, attribution required. If you use them,
+note the database version and cite the corpora you used, CHILDES
+(MacWhinney, 2000), and the childes-db paper (Sanchez, Meylan, et al.,
+2019), following the [TalkBank citation
+rules](https://talkbank.org/0share/citation.html).
+
 ## Identifiers and reproducibility
 
 Numeric ids in these tables (`transcript_id`, `utterance_id`, token
@@ -78,7 +90,18 @@ d_transcripts <- get_transcripts()
 head(d_transcripts)
 ```
 
-    ## NULL
+    ## # A tibble: 6 × 13
+    ##   transcript_id corpus_name language date       filename       target_child_name
+    ##         <int64> <chr>       <chr>    <chr>      <chr>          <chr>            
+    ## 1    1000000004 Amsterdam   fra nld  2000-06-12 Biling/Amster… Annick           
+    ## 2    1000000002 Amsterdam   fra nld  1999-11-01 Biling/Amster… Annick           
+    ## 3    1000000007 Amsterdam   fra nld  2000-12-22 Biling/Amster… Annick           
+    ## 4    1000000009 Amsterdam   fra nld  2001-02-05 Biling/Amster… Annick           
+    ## 5    1000000001 Amsterdam   fra nld  1999-09-27 Biling/Amster… Annick           
+    ## 6    1000000014 Amsterdam   nld fra  2000-12-22 Biling/Amster… Annick           
+    ## # ℹ 7 more variables: target_child_age <dbl>, target_child_sex <chr>,
+    ## #   collection_name <chr>, pid <chr>, collection_id <int>, corpus_id <int>,
+    ## #   target_child_id <int64>
 
 If you only want information about a specific collection, such as the
 English-American transcripts, then you can specify this in the
@@ -90,7 +113,18 @@ d_eng_na <- get_transcripts(collection = "Eng-NA")
 head(d_eng_na)
 ```
 
-    ## NULL
+    ## # A tibble: 6 × 13
+    ##   transcript_id corpus_name language date  filename            target_child_name
+    ##         <int64> <chr>       <chr>    <chr> <chr>               <chr>            
+    ## 1  127000000001 Bates       eng      NA    Eng-NA/Bates/Free2… Bates_3155       
+    ## 2  127000000077 Bates       eng      NA    Eng-NA/Bates/Story… Betty            
+    ## 3  127000000055 Bates       eng      NA    Eng-NA/Bates/Snack… Betty            
+    ## 4  127000000002 Bates       eng      NA    Eng-NA/Bates/Free2… Betty            
+    ## 5  127000000030 Bates       eng      NA    Eng-NA/Bates/Free2… Betty            
+    ## 6  127000000003 Bates       eng      NA    Eng-NA/Bates/Free2… Chuck            
+    ## # ℹ 7 more variables: target_child_age <dbl>, target_child_sex <chr>,
+    ## #   collection_name <chr>, pid <chr>, collection_id <int>, corpus_id <int>,
+    ## #   target_child_id <int64>
 
 If you know the corpus that you want to analyze, then you can specify
 this in the corpus argument. The following function call will return
@@ -104,7 +138,7 @@ d_brown_transcripts <- get_transcripts(corpus = "Brown")
 nrow(d_brown_transcripts)
 ```
 
-    ## NULL
+    ## [1] 214
 
 If you want more than one corpus, then you can pass a multiple corpus
 names. You can also pass more than one name to the collections and child
@@ -117,7 +151,7 @@ d_many_corpora <- get_transcripts(corpus = c("Brown", "Clark"))
 nrow(d_many_corpora)
 ```
 
-    ## NULL
+    ## [1] 261
 
 If you want transcript information about a specific child from a corpus,
 then you pass their name to the child argument. *Note* that the
@@ -132,7 +166,7 @@ d_shem <- get_transcripts(corpus = c("Brown", "Clark"),
 nrow(d_shem)
 ```
 
-    ## NULL
+    ## [1] 47
 
 ## Get participants
 
@@ -156,7 +190,18 @@ d_participants <- get_participants()
 head(d_participants)
 ```
 
-    ## NULL
+    ## # A tibble: 6 × 18
+    ##      id code  name  role  corpus_name min_age max_age language group sex   ses  
+    ##   <int> <chr> <chr> <chr> <chr>         <dbl>   <dbl> <chr>    <chr> <chr> <chr>
+    ## 1  7e 9 CAR   NA    Care… CUHK             NA      NA eng      NA    NA    NA   
+    ## 2  9e 9 SIB   NA    Sibl… DeHouwerBo…      NA      NA nld      NA    NA    NA   
+    ## 3  1e10 HEL   NA    Care… EACMC            NA      NA eng yue… NA    fema… NA   
+    ## 4  1e10 HOU   NA    Care… EACMC            NA      NA eng zho… NA    fema… Asian
+    ## 5  1e10 CAR   NA    Care… EACMC            NA      NA yue eng… NA    fema… NA   
+    ## 6  1e10 HOU   NA    Care… EACMC            NA      NA eng yue  NA    NA    NA   
+    ## # ℹ 7 more variables: education <chr>, custom <chr>, collection_name <chr>,
+    ## #   collection_id <int>, corpus_id <int>, target_child_id <int64>,
+    ## #   target_child_name <chr>
 
 The participants function introduces three new arguments: role, age, and
 sex. The role argument allows you to get information about a specific
@@ -168,7 +213,12 @@ d_target_child <- get_participants(role = "target_child")
 head(d_target_child)
 ```
 
-    ## NULL
+    ## # A tibble: 0 × 18
+    ## # ℹ 18 variables: id <int64>, code <chr>, name <chr>, role <chr>,
+    ## #   corpus_name <chr>, min_age <dbl>, max_age <dbl>, language <chr>,
+    ## #   group <chr>, sex <chr>, ses <chr>, education <chr>, custom <chr>,
+    ## #   collection_name <chr>, collection_id <int>, corpus_id <int>,
+    ## #   target_child_id <int64>, target_child_name <chr>
 
 The age argument takes a number indicating the age(s) of children (in
 months) that you want to analyze. you can use this argument in two ways
@@ -187,7 +237,18 @@ d_age_range <- get_participants(age = c(24, 36))
 head(d_age_range)
 ```
 
-    ## NULL
+    ## # A tibble: 6 × 18
+    ##      id code  name  role  corpus_name min_age max_age language group sex   ses  
+    ##   <int> <chr> <chr> <chr> <chr>         <dbl>   <dbl> <chr>    <chr> <chr> <chr>
+    ## 1  7e10 SIB   NA    Sibl… Conti1         31.2    31.2 eng      NA    fema… NA   
+    ## 2  7e10 SIB   NA    Sibl… Conti1         25.1    25.1 eng      NA    male  NA   
+    ## 3  7e10 SIB   NA    Sibl… Conti1         34.7    34.7 eng      NA    NA    NA   
+    ## 4  7e10 SIB   NA    Sibl… Conti1         28.7    28.7 eng      NA    NA    NA   
+    ## 5  7e10 SIB   NA    Sibl… Conti1         28.4    28.4 eng      NA    male  NA   
+    ## 6  1e11 ERN   NA    Boy   Schlichtin…    26.1    26.1 nld      NA    male  NA   
+    ## # ℹ 7 more variables: education <chr>, custom <chr>, collection_name <chr>,
+    ## #   collection_id <int>, corpus_id <int>, target_child_id <int64>,
+    ## #   target_child_name <chr>
 
 ## Get tokens
 
@@ -303,6 +364,8 @@ d_adam_stats <- get_speaker_statistics(corpus = "Brown",
 # get the average mlu across all Adam's transcripts
 if (!is.null(d_adam_stats)) mean(d_adam_stats$mlu_w)
 ```
+
+    ## [1] NaN
 
 ### Get SQL Query
 
